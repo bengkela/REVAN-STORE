@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Panel Admin – REVAN STORE</title>
+  <!-- Halaman admin tidak boleh diindeks mesin pencari -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#080c1f">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- ================= LOGIN / SETUP ================= -->
+  <main class="auth" id="auth-view">
+    <div class="auth__card">
+      <svg class="verified-badge" role="img" aria-label="REVAN STORE" width="40" height="40" viewBox="0 0 24 24" focusable="false">
+        <path class="verified-badge__shape" d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-.9 3.1.9 3.1-2.6 1.9-1 3-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3-2.6-1.9.9-3.1-.9-3.1 2.6-1.9 1-3 3.2.1z"/>
+        <path class="verified-badge__check" d="M7.6 12.3l3 3 5.8-6.1" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h1 class="auth__title" id="auth-title">Masuk Admin</h1>
+      <p class="auth__desc" id="auth-desc">Masukkan kata sandi admin.</p>
+
+      <form class="form" id="auth-form" novalidate>
+        <div class="form__field">
+          <label class="form__label" for="auth-password">Kata sandi</label>
+          <input class="form__control" id="auth-password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="form__field" id="auth-confirm-field" hidden>
+          <label class="form__label" for="auth-confirm">Ulangi kata sandi</label>
+          <input class="form__control" id="auth-confirm" type="password" autocomplete="new-password">
+        </div>
+        <button class="btn btn--primary btn--block" id="auth-submit" type="submit">Masuk</button>
+      </form>
+
+      <p class="auth__note">Perlindungan ini hanya berjalan di browser dan cukup untuk mencegah akses iseng. Untuk keamanan penuh, tempatkan halaman ini di balik login server (mis. Basic Auth hosting).</p>
+    </div>
+  </main>
+
+  <!-- ================= DASHBOARD ================= -->
+  <div id="app-view" hidden>
+    <header class="admin-header">
+      <div class="container admin-header__inner">
+        <div>
+          <h1 class="admin-header__title">Panel Admin</h1>
+          <p class="admin-header__sub">REVAN STORE</p>
+        </div>
+        <div class="admin-header__actions">
+          <a class="btn btn--ghost btn--small-ghost" href="index.html" target="_blank" rel="noopener">Lihat toko</a>
+          <button class="btn btn--ghost btn--small-ghost" id="logout-btn" type="button">Keluar</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <nav class="tabs" role="tablist" aria-label="Menu admin">
+        <button class="tabs__btn is-active" role="tab" id="tab-btn-promo" aria-selected="true" aria-controls="panel-promo" data-tab="promo" type="button">Kode Promo</button>
+        <button class="tabs__btn" role="tab" id="tab-btn-packages" aria-selected="false" aria-controls="panel-packages" data-tab="packages" type="button" tabindex="-1">Paket &amp; Harga</button>
+        <button class="tabs__btn" role="tab" id="tab-btn-announce" aria-selected="false" aria-controls="panel-announce" data-tab="announce" type="button" tabindex="-1">Pengumuman</button>
+        <button class="tabs__btn" role="tab" id="tab-btn-settings" aria-selected="false" aria-controls="panel-settings" data-tab="settings" type="button" tabindex="-1">Pengaturan</button>
+        <button class="tabs__btn" role="tab" id="tab-btn-data" aria-selected="false" aria-controls="panel-data" data-tab="data" type="button" tabindex="-1">Data &amp; Publish</button>
+        <button class="tabs__btn" role="tab" id="tab-btn-security" aria-selected="false" aria-controls="panel-security" data-tab="security" type="button" tabindex="-1">Keamanan</button>
+      </nav>
+
+      <p class="notice" id="unpublished-notice">Perubahan tersimpan di browser ini. Agar tampil untuk pelanggan, buka tab <strong>Data &amp; Publish</strong>, unduh <code>data.json</code>, lalu unggah ke hosting.</p>
+
+      <!-- ===== PROMO ===== -->
+      <section class="panel" id="panel-promo" role="tabpanel" aria-labelledby="tab-btn-promo">
+        <h2 class="panel__title" id="promo-form-title">Buat kode promo</h2>
+
+        <form class="form panel__form" id="promo-form" novalidate>
+          <div class="form__grid">
+            <div class="form__field">
+              <label class="form__label" for="promo-code">Kode</label>
+              <div class="input-group">
+                <input class="form__control" id="promo-code" type="text" maxlength="20" autocomplete="off" placeholder="Contoh: HEMAT20" required>
+                <button class="btn btn--ghost btn--small-ghost" id="promo-generate" type="button">Acak</button>
+              </div>
+              <p class="form__hint">Huruf besar dan angka, 3–20 karakter.</p>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="promo-type">Jenis diskon</label>
+              <select class="form__control" id="promo-type">
+                <option value="percent">Persen (%)</option>
+                <option value="fixed">Potongan tetap (Rp)</option>
+              </select>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="promo-value" id="promo-value-label">Besar diskon (%)</label>
+              <input class="form__control" id="promo-value" type="number" inputmode="numeric" min="1" step="1" required>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="promo-min">Minimal belanja (Rp)</label>
+              <input class="form__control" id="promo-min" type="number" inputmode="numeric" min="0" step="1000" value="0">
+            </div>
+            <div class="form__field" id="promo-max-field">
+              <label class="form__label" for="promo-max">Maksimal potongan (Rp)</label>
+              <input class="form__control" id="promo-max" type="number" inputmode="numeric" min="0" step="1000" value="0">
+              <p class="form__hint">Isi 0 jika tanpa batas.</p>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="promo-start">Mulai berlaku</label>
+              <input class="form__control" id="promo-start" type="date">
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="promo-end">Berakhir</label>
+              <input class="form__control" id="promo-end" type="date">
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="promo-note">Catatan internal</label>
+              <input class="form__control" id="promo-note" type="text" maxlength="100" placeholder="Opsional">
+            </div>
+          </div>
+
+          <fieldset class="chips">
+            <legend class="form__label">Berlaku untuk game <span class="form__optional">(kosongkan = semua game)</span></legend>
+            <div class="chips__list" id="promo-games"></div>
+          </fieldset>
+
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="promo-once"> <span>Sekali pakai per perangkat</span></label>
+            <label class="check"><input type="checkbox" id="promo-active" checked> <span>Aktif</span></label>
+          </div>
+
+          <div class="form__actions">
+            <button class="btn btn--primary" id="promo-submit" type="submit">Simpan promo</button>
+            <button class="btn btn--ghost" id="promo-cancel" type="button" hidden>Batal ubah</button>
+          </div>
+        </form>
+
+        <h2 class="panel__title">Daftar promo <span class="count" id="promo-count">0</span></h2>
+        <ul class="item-list" id="promo-list"></ul>
+        <p class="form__hint">Batas kuota total tidak tersedia tanpa server karena pemakaian tidak bisa dihitung terpusat. Gunakan masa berlaku dan opsi sekali pakai per perangkat.</p>
+      </section>
+
+      <!-- ===== PAKET & HARGA ===== -->
+      <section class="panel" id="panel-packages" role="tabpanel" aria-labelledby="tab-btn-packages" hidden>
+        <h2 class="panel__title">Paket &amp; harga</h2>
+        <div class="form">
+          <div class="form__field">
+            <label class="form__label" for="pkg-game">Game</label>
+            <select class="form__control" id="pkg-game"></select>
+          </div>
+          <ul class="rows" id="pkg-rows"></ul>
+          <div class="form__actions">
+            <button class="btn btn--ghost" id="pkg-add" type="button">Tambah paket</button>
+            <button class="btn btn--primary" id="pkg-save" type="button">Simpan harga</button>
+            <button class="btn btn--ghost" id="pkg-default" type="button">Kembalikan bawaan</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PENGUMUMAN ===== -->
+      <section class="panel" id="panel-announce" role="tabpanel" aria-labelledby="tab-btn-announce" hidden>
+        <h2 class="panel__title">Banner pengumuman</h2>
+        <form class="form panel__form" id="announce-form" novalidate>
+          <label class="check"><input type="checkbox" id="ann-enabled"> <span>Tampilkan banner di atas halaman toko</span></label>
+          <div class="form__field">
+            <label class="form__label" for="ann-type">Gaya</label>
+            <select class="form__control" id="ann-type">
+              <option value="info">Info</option>
+              <option value="success">Promo / kabar baik</option>
+              <option value="warning">Peringatan</option>
+            </select>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="ann-text">Teks (maks. 200 karakter)</label>
+            <textarea class="form__control" id="ann-text" rows="3" maxlength="200" placeholder="Contoh: Promo akhir tahun! Pakai kode HEMAT20 diskon 20%."></textarea>
+          </div>
+          <div class="announcement announcement--info" id="ann-preview" aria-live="polite"><p class="announcement__text" id="ann-preview-text">Pratinjau banner</p></div>
+          <button class="btn btn--primary" type="submit">Simpan pengumuman</button>
+        </form>
+      </section>
+
+      <!-- ===== PENGATURAN ===== -->
+      <section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-btn-settings" hidden>
+        <h2 class="panel__title">Pengaturan toko</h2>
+        <form class="form panel__form" id="settings-form" novalidate>
+          <div class="form__grid">
+            <div class="form__field">
+              <label class="form__label" for="set-store">Nama toko</label>
+              <input class="form__control" id="set-store" type="text" maxlength="40" required>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="set-wa">WhatsApp admin</label>
+              <input class="form__control" id="set-wa" type="tel" inputmode="numeric" placeholder="6281234567890" required>
+              <p class="form__hint">Format 62xxxxxxxxxx tanpa tanda + atau spasi.</p>
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="set-city">Kota default jadwal sholat</label>
+              <input class="form__control" id="set-city" type="text" maxlength="40">
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="set-expiry">Masa berlaku QRIS (menit)</label>
+              <input class="form__control" id="set-expiry" type="number" inputmode="numeric" min="1" max="120">
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="set-mintopup">Minimal topup e-wallet/bank (Rp)</label>
+              <input class="form__control" id="set-mintopup" type="number" inputmode="numeric" min="1000" step="1000">
+            </div>
+            <div class="form__field">
+              <label class="form__label" for="set-minqris">Minimal QRIS (Rp)</label>
+              <input class="form__control" id="set-minqris" type="number" inputmode="numeric" min="1000" step="500">
+            </div>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="set-qris">String QRIS statis toko</label>
+            <textarea class="form__control form__control--mono" id="set-qris" rows="4" placeholder="000201010211..."></textarea>
+            <p class="form__hint">Diambil dari QRIS statis milikmu (diawali 000201). Dipakai untuk membuat QRIS dengan nominal.</p>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="set-endpoint">URL cek status pembayaran (backend)</label>
+            <input class="form__control" id="set-endpoint" type="url" placeholder="https://domainmu.com/api/payment/status">
+          </div>
+          <label class="check"><input type="checkbox" id="set-demo"> <span>Mode demo (simulasi pembayaran). Matikan sebelum dipakai pelanggan.</span></label>
+          <button class="btn btn--primary" type="submit">Simpan pengaturan</button>
+        </form>
+      </section>
+
+      <!-- ===== DATA & PUBLISH ===== -->
+      <section class="panel" id="panel-data" role="tabpanel" aria-labelledby="tab-btn-data" hidden>
+        <h2 class="panel__title">Data &amp; publish</h2>
+        <ol class="howto">
+          <li>Selesaikan perubahan di tab lain.</li>
+          <li>Tekan <strong>Unduh data.json</strong>.</li>
+          <li>Unggah file itu ke hosting, di folder yang sama dengan <code>index.html</code> (timpa file lama).</li>
+          <li>Muat ulang halaman toko. Promo dan harga baru langsung aktif.</li>
+        </ol>
+        <p class="form__hint" id="data-updated">Belum ada perubahan.</p>
+        <div class="form__actions">
+          <button class="btn btn--primary" id="data-export" type="button">Unduh data.json</button>
+          <label class="btn btn--ghost file-btn" for="data-import">Impor data.json</label>
+          <input class="visually-hidden" id="data-import" type="file" accept="application/json,.json">
+          <button class="btn btn--danger" id="data-reset" type="button">Reset ke bawaan</button>
+        </div>
+        <p class="form__hint">Isi data.json bersifat publik. Jangan menyimpan API key, token, atau kata sandi di panel ini.</p>
+      </section>
+
+      <!-- ===== KEAMANAN ===== -->
+      <section class="panel" id="panel-security" role="tabpanel" aria-labelledby="tab-btn-security" hidden>
+        <h2 class="panel__title">Ganti kata sandi</h2>
+        <form class="form panel__form" id="pw-form" novalidate>
+          <div class="form__field">
+            <label class="form__label" for="pw-old">Kata sandi lama</label>
+            <input class="form__control" id="pw-old" type="password" autocomplete="current-password" required>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="pw-new">Kata sandi baru</label>
+            <input class="form__control" id="pw-new" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+          <div class="form__field">
+            <label class="form__label" for="pw-new2">Ulangi kata sandi baru</label>
+            <input class="form__control" id="pw-new2" type="password" autocomplete="new-password" required>
+          </div>
+          <button class="btn btn--primary" type="submit">Ganti kata sandi</button>
+        </form>
+        <p class="form__hint">Sesi otomatis berakhir setelah 20 menit tanpa aktivitas.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" role="region" aria-label="Notifikasi" aria-live="polite"></div>
+
+  <script src="db.js" defer></script>
+  <script src="admin.js" defer></script>
+</body>
+</html>
