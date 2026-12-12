@@ -41,6 +41,11 @@
 
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
+  <!-- Banner pengumuman: diatur dari panel admin (admin.html), diisi oleh script.js -->
+  <aside class="announcement" id="announcement" role="status" hidden>
+    <p class="announcement__text" id="announcement-text"></p>
+  </aside>
+
   <!-- ============ 2. HEADER ============ -->
   <header class="site-header" id="top">
     <div class="container site-header__inner">
@@ -242,6 +247,23 @@
             </select>
           </div>
 
+          <!-- Kode promo: divalidasi oleh RevanDB.validatePromo (db.js) -->
+          <div class="form__field">
+            <label class="form__label" for="order-promo">Kode promo <span class="form__optional">(opsional)</span></label>
+            <div class="promo-field">
+              <input class="form__control" id="order-promo" name="promo" type="text" maxlength="20" autocomplete="off" placeholder="Masukkan kode promo">
+              <button class="btn btn--ghost" id="order-promo-apply" type="button">Pakai</button>
+            </div>
+            <p class="form__hint" id="order-promo-msg" aria-live="polite"></p>
+          </div>
+
+          <!-- Rincian harga -->
+          <dl class="price-box" id="order-total" aria-live="polite">
+            <div class="price-box__row"><dt>Harga</dt><dd id="price-subtotal">Rp 0</dd></div>
+            <div class="price-box__row price-box__row--discount"><dt>Diskon</dt><dd id="price-discount">- Rp 0</dd></div>
+            <div class="price-box__row price-box__row--total"><dt>Total bayar</dt><dd id="price-total">Rp 0</dd></div>
+          </dl>
+
           <button class="btn btn--primary btn--block" type="submit">Lanjut Bayar</button>
         </form>
       </div>
@@ -403,6 +425,8 @@
   <div class="toast-container" id="toast-container" role="region" aria-label="Notifikasi" aria-live="polite" aria-atomic="false"></div>
 
   <!-- ============ SCRIPT ============ -->
+  <!-- db.js harus dimuat sebelum script.js (data promo, harga, pengaturan) -->
+  <script src="db.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>
