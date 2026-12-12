@@ -1,0 +1,111 @@
+/* =====================================================
+   REVAN STORE – admin.css (melengkapi style.css)
+   Mobile-first
+   ===================================================== */
+
+.admin-body { min-height: 100vh; padding-bottom: 3rem; }
+
+/* ---------- Login ---------- */
+.auth { min-height: 100vh; display: grid; place-items: center; padding: 1.25rem; }
+.auth__card {
+  width: min(100%, 420px); display: grid; gap: 0.9rem; justify-items: center; text-align: center;
+  padding: 2rem 1.5rem; border-radius: var(--radius-l);
+  background: linear-gradient(160deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.auth__card .form { width: 100%; text-align: left; }
+.auth__title { font-size: 1.5rem; font-weight: 800; }
+.auth__desc { color: var(--muted); font-size: 0.9rem; }
+.auth__note { font-size: 0.75rem; color: var(--muted); }
+
+/* ---------- Header ---------- */
+.admin-header { border-bottom: 1px solid var(--line); background: rgba(8, 12, 31, 0.85); padding-top: env(safe-area-inset-top, 0); }
+.admin-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+.admin-header__title { font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+.admin-header__sub { font-size: 0.78rem; color: var(--muted); }
+.admin-header__actions { display: flex; gap: 0.5rem; }
+.btn--small-ghost { min-height: 40px; padding: 0.4rem 1rem; font-size: 0.85rem; color: var(--text); border-color: var(--line); background: rgba(255, 255, 255, 0.04); }
+.btn--danger { color: var(--danger); border-color: rgba(255, 92, 122, 0.5); background: rgba(255, 92, 122, 0.08); }
+
+/* ---------- Tab ---------- */
+.tabs { display: flex; gap: 0.4rem; margin-block: 1.25rem 1rem; overflow-x: auto; padding-bottom: 0.4rem; scrollbar-width: thin; }
+.tabs__btn {
+  flex: none; min-height: 44px; padding: 0.5rem 1.1rem; border-radius: 999px; cursor: pointer;
+  font-size: 0.88rem; font-weight: 600; color: var(--muted);
+  border: 1px solid var(--line); background: var(--surface);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.tabs__btn:hover { color: var(--text); }
+.tabs__btn.is-active { color: #231500; border-color: transparent; background: linear-gradient(135deg, var(--gold), var(--gold-2)); }
+
+.notice { margin-bottom: 1rem; padding: 0.8rem 1rem; border-radius: var(--radius-s); font-size: 0.82rem; color: var(--gold); background: rgba(255, 182, 39, 0.08); border: 1px solid rgba(255, 182, 39, 0.3); }
+.notice code, .howto code, .form__hint code { padding: 0.1rem 0.4rem; border-radius: 6px; background: rgba(255, 255, 255, 0.08); font-size: 0.85em; }
+
+/* ---------- Panel ---------- */
+.panel { padding: 1.25rem; border-radius: var(--radius-l); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.panel + .panel { margin-top: 1rem; }
+.panel__title { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; font-size: 1.1rem; font-weight: 700; }
+.panel__form { margin-bottom: 2rem; }
+.count { padding: 0.05rem 0.6rem; border-radius: 999px; font-size: 0.78rem; background: var(--surface-2); color: var(--cyan); }
+
+.form__grid { display: grid; gap: 1rem; }
+.form__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.form__control--mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 0.8rem; word-break: break-all; }
+textarea.form__control { resize: vertical; min-height: 90px; }
+.input-group { display: flex; gap: 0.5rem; }
+.input-group .form__control { flex: 1; min-width: 0; text-transform: uppercase; }
+
+/* ---------- Chip game & checkbox ---------- */
+.chips { margin: 0; padding: 0; border: 0; }
+.chips__list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; }
+.chip { position: relative; }
+.chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.chip span { display: inline-block; padding: 0.4rem 0.9rem; border-radius: 999px; font-size: 0.82rem; border: 1px solid var(--line); background: var(--ink-2); transition: all 0.15s ease; }
+.chip input:checked + span { color: #231500; font-weight: 600; border-color: transparent; background: var(--gold); }
+.chip input:focus-visible + span { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.checks { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; }
+.check { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--gold); flex: none; }
+
+/* ---------- Daftar promo ---------- */
+.item-list { display: grid; gap: 0.8rem; }
+.item { display: grid; gap: 0.8rem; padding: 1rem; border-radius: var(--radius-m); background: var(--ink-2); border: 1px solid var(--line); }
+.item__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.item__code { font-size: 1.1rem; letter-spacing: 0.06em; color: var(--gold); }
+.item__desc { margin-top: 0.3rem; font-size: 0.82rem; color: var(--muted); }
+.item__note { margin-top: 0.2rem; font-size: 0.78rem; font-style: italic; color: #7480b3; }
+.item__actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.empty { padding: 1.5rem; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius-m); }
+
+.status { padding: 0.1rem 0.65rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+.status--ok { color: var(--success); background: rgba(46, 229, 157, 0.12); }
+.status--off { color: var(--muted); background: rgba(154, 165, 214, 0.14); }
+.status--bad { color: var(--danger); background: rgba(255, 92, 122, 0.12); }
+.status--warn { color: var(--gold); background: rgba(255, 182, 39, 0.12); }
+
+.mini { min-height: 36px; padding: 0.25rem 0.8rem; border-radius: 999px; cursor: pointer; font-size: 0.78rem; font-weight: 500; color: var(--text); border: 1px solid var(--line); background: var(--surface-2); }
+.mini:hover { border-color: var(--cyan); }
+.mini--danger { color: var(--danger); }
+.mini--danger:hover { border-color: var(--danger); }
+
+/* ---------- Editor paket ---------- */
+.rows { display: grid; gap: 0.6rem; }
+.row { display: grid; grid-template-columns: 1fr; gap: 0.5rem; padding: 0.8rem; border-radius: var(--radius-m); background: var(--ink-2); border: 1px solid var(--line); }
+
+/* ---------- Data ---------- */
+.howto { display: grid; gap: 0.4rem; margin: 0 0 1rem 1.2rem; padding: 0; list-style: decimal; color: var(--muted); font-size: 0.9rem; }
+.howto strong { color: var(--text); }
+.file-btn { cursor: pointer; }
+
+/* ---------- Tablet ≥ 640px ---------- */
+@media (min-width: 640px) {
+  .form__grid { grid-template-columns: repeat(2, 1fr); }
+  .item { grid-template-columns: 1fr auto; align-items: center; }
+  .row { grid-template-columns: 1fr 180px auto; align-items: center; }
+}
+
+/* ---------- Desktop ≥ 960px ---------- */
+@media (min-width: 960px) {
+  .panel { padding: 2rem; }
+  .form__grid { grid-template-columns: repeat(3, 1fr); }
+}
